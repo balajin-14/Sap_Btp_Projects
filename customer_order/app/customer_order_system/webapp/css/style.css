@@ -1,0 +1,122 @@
+html, body, .sapFDynamicPage, .sapFDynamicPageContent {
+    background: #f5f7ff !important;   
+}
+
+.sapFDynamicPageTitle .sapUiSelectable {
+    font-size: 32px !important;
+    font-weight: 800 !important;
+    color: #4B49AC !important;        
+    margin-bottom: 10px !important;
+}
+
+.sapMITBHead {
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+/* Inactive tab */
+.sapMITBFilter .sapMITBText.sapMITBBadgeHolder {
+    padding: 8px 14px !important;
+    border-radius: 8px !important;
+    color: #5a5f7d !important;
+    transition: 0.2s ease;
+}
+
+/* Active tab */
+.sapMITBSelected .sapMITBText.sapMITBBadgeHolder {
+    background: #4B49AC !important;
+    color: white !important;
+    box-shadow: 0 3px 8px rgba(75,73,172,0.25);
+}
+
+/* Hover */
+.sapMITBFilter:hover .sapMITBText.sapMITBBadgeHolder {
+    background: #edf0ff !important;
+    color: #4B49AC !important;
+}
+
+/* Base row */
+.sapMLIB {
+    background: #ffffff !important;
+    border-bottom: 1px solid #eef0f8 !important;
+    transition: 0.25s ease;
+}
+
+/* Hover row */
+.sapMLIB:hover {
+    background: #F3F4FF !important;  /* soft highlight */
+    transform: translateX(20px);
+}
+
+.sapMListTblCnt {
+    background: white !important;
+    border-radius: 16px !important;
+    box-shadow: 0px 3px 18px rgba(0,0,0,0.06) !important;
+    border: none !important;
+    padding: 10px !important;
+}
+
+.sapMSFF {
+    border-radius: 12px !important;
+    border: 1px solid #d8dcf2 !important;
+    background: #ffffff !important;
+    width: 200px !important;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+}
+
+/* Remove MDC FilterBar GO button – Exact match for your DOM */
+button[id$="btnSearch"] {
+    display: none !important;
+}
+
+/* Hide Adapt Filters button — exact match */
+button[id$="btnAdapt"] {
+    display: none !important;
+}
+
+/* Hide the Dynamic Page Header collapse/expand icon */
+span[id$="collapseBtn-img"] {
+    display: none !important;
+}
+
+/* Hide the complete collapse/expand button */
+span[id$="collapseBtn-inner"] {
+    display: none !important;
+}
+
+button[id$="pinBtn"] {
+    display: none !important;
+}
+
+button[id$="pinBtn"]::after {
+    content: none !important;
+    display: none !important;
+}
+
+button[id$="collapseBtn"]::after {
+    content: none !important;
+    display: none !important;
+}
+
+button[id$="pinBtn"]::before {
+    content: none !important;
+    display: none !important;
+}
+
+button[id$="collapseBtn"]::before {
+    content: none !important;
+    display: none !important;
+}
+
+span[id$="Title-inner"] {
+    font-size: 25px !important;
+    font-weight: 700 !important;
+    color: #4B49AC !important; 
+}
+
+/* Increase font size for Customer Name in header facet */
+span[id$="Field-content"] {
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #000000 !important; /* Skydash purple */
+}

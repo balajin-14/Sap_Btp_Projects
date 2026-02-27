@@ -1,0 +1,323 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "customerordersystem",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.0",
+      "toolsId": "e39138b0-5aea-491b-bd90-ae907c78e568"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/customer/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "supportedThemes": [
+      "sap_horizon",
+      "sap_horizon_dark"
+    ],
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "customerordersystem.ext.controller.CustomersListExt"
+          }
+        }
+      }
+    },
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.143.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.f": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "customerordersystem.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "flexibleColumnLayout": {
+          "defaultTwoColumnLayoutType": "TwoColumnsMidExpanded",
+          "defaultThreeColumnLayoutType": "ThreeColumnsEndExpanded"
+        },
+        "routerClass": "sap.f.routing.Router"
+      },
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "CustomersList",
+          "target": [
+            "CustomersList"
+          ]
+        },
+        {
+          "pattern": "Customers({key}):?query:",
+          "name": "CustomersObjectPage",
+          "target": [
+            "CustomersList",
+            "CustomersObjectPage"
+          ]
+        },
+        {
+          "pattern": "Customers({key})/Orders({key2}):?query:",
+          "name": "OrdersObjectPage",
+          "target": [
+            "CustomersList",
+            "CustomersObjectPage",
+            "OrdersObjectPage"
+          ]
+        },
+        {
+          "pattern": "Customers({key})/Orders({key2})/Items({ItemsKey}):?query:",
+          "name": "Customers_Orders_ItemsObjectPage",
+          "target": [
+            "Customers_Orders_ItemsObjectPage"
+          ]
+        },
+        {
+          "name": "ProductsObjectPage",
+          "pattern": "Products({ProductsKey}):?query:",
+          "target": [
+            "CustomersList",
+            "ProductsObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "CustomersList": {
+          "type": "Component",
+          "id": "CustomersList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Customers",
+              "variantManagement": "None",
+              "navigation": {
+                "Customers": {
+                  "detail": {
+                    "route": "CustomersObjectPage"
+                  }
+                },
+                "Products": {
+                  "detail": {
+                    "route": "ProductsObjectPage"
+                  }
+                }
+              },
+              "defaultTemplateAnnotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView",
+              "initialLoad": "Enabled",
+              "views": {
+                "paths": [
+                  {
+                    "key": "tableView",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView"
+                  },
+                  {
+                    "key": "tableView1",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#tableView",
+                    "entitySet": "Products"
+                  }
+                ],
+                "showCounts": false
+              },
+              "controlConfiguration": {
+                "/Products/@com.sap.vocabularies.UI.v1.LineItem#tableView": {
+                  "columns": {
+                    "DataField::ImageURL": {
+                      "availability": "Adaptation"
+                    }
+                  }
+                }
+              },
+              "content": {
+                "header": {
+                  "actions": {
+                    "toggleTheme": {
+                      "text": "Theme",
+                      "press": "onToggleTheme",
+                      "visible": true,
+                      "enabled": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "controlAggregation": "beginColumnPages",
+          "contextPattern": ""
+        },
+        "CustomersObjectPage": {
+          "type": "Component",
+          "id": "CustomersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Customers",
+              "navigation": {
+                "Orders": {
+                  "detail": {
+                    "route": "OrdersObjectPage"
+                  }
+                }
+              },
+              "sectionLayout": "Page",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.HeaderFacets": {
+                  "facets": {
+                    "Name": {
+                      "stashed": false
+                    },
+                    "phone": {
+                      "flexSettings": {
+                        "designtime": "not-adaptable-tree"
+                      }
+                    }
+                  }
+                }
+              },
+              "content": {
+                "header": {
+                  "visible": true,
+                  "anchorBarVisible": true
+                }
+              },
+              "additionalSemanticObjects": {}
+            }
+          },
+          "controlAggregation": "midColumnPages",
+          "contextPattern": "/Customers({key})"
+        },
+        "OrdersObjectPage": {
+          "type": "Component",
+          "id": "OrdersObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "editableHeaderContent": false,
+              "contextPath": "/Customers/Orders",
+              "navigation": {
+                "Items": {
+                  "detail": {
+                    "route": "Customers_Orders_ItemsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "Items/@com.sap.vocabularies.UI.v1.LineItem#OrderItems": {
+                  "tableSettings": {
+                    "enableFullScreen": true,
+                    "type": "ResponsiveTable"
+                  }
+                }
+              },
+              "sectionLayout": "Tabs"
+            }
+          },
+          "controlAggregation": "endColumnPages",
+          "contextPattern": "/Customers({key})/Orders({key2})"
+        },
+        "Customers_Orders_ItemsObjectPage": {
+          "type": "Component",
+          "id": "Customers_Orders_ItemsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Customers/Orders/Items",
+              "navigation": {}
+            }
+          },
+          "controlAggregation": "endColumnPages",
+          "contextPattern": "/Customers({key})/Orders({key2})/Items({ItemsKey})"
+        },
+        "ProductsObjectPage": {
+          "type": "Component",
+          "id": "ProductsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "controlAggregation": "midColumnPages",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/Products"
+            }
+          },
+          "contextPattern": "/Products({ProductsKey})"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "sap.fe.templates.RootContainer.view.Fcl",
+      "type": "XML",
+      "async": true,
+      "id": "appRootView"
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
+}

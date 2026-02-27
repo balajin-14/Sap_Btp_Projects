@@ -1,0 +1,157 @@
+{
+  "_version": "1.81.0",
+  "sap.app": {
+    "id": "productapp",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.1",
+      "toolsId": "8af06fec-4970-49d0-8c95-0b496163c9db"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/product/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "productapp-display": {
+          "semanticObject": "productapp",
+          "action": "display",
+          "title": "{{productapp-display.flpTitle}}",
+          "subTitle": "{{productapp-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.144.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "productapp.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "productapp.view",
+        "async": true
+      },
+      "routes": [
+        {
+          "name": "RouteProduct_Home",
+          "pattern": ":?query:",
+          "target": [
+            "TargetProduct_Home"
+          ]
+        },
+        {
+          "name": "RouteProductObject",
+          "pattern": "product/{productId}",
+          "target": [
+            "TargetProductObject"
+          ]
+        },
+        {
+          "name": "RouteSupplierObject",
+          "pattern": "supplier/{supplierId}",
+          "target": [
+            "SupplierObject"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetProduct_Home": {
+          "id": "Product_Home",
+          "name": "Product_Home"
+        },
+        "TargetProductObject": {
+          "id": "Product_Object",
+          "name": "Product_Object"
+        },
+        "SupplierObject": {
+          "id": "Supplier_Object",
+          "name": "Supplier_Object"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "productapp.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "productapp"
+  }
+}

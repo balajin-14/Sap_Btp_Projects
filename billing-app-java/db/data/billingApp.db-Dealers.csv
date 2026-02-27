@@ -1,0 +1,6 @@
+dealerID,dealerName,fundAvailability,limitAvailability,infOtherAmount,infType
+01,Chennai Dealer,500000.00,300000.00,10000.00,Primary
+02,Bangalore Dealer,750000.00,400000.00,15000.00,Secondary
+03,Hyderabad Dealer,600000.00,350000.00,12000.00,Primary
+04,Mumbai Dealer,900000.00,500000.00,20000.00,Premium
+05,Delhi Dealer,850000.00,450000.00,18000.00,Primary

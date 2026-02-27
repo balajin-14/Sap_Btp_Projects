@@ -1,0 +1,6 @@
+modelID,modelCode,modelDesc,depotStock,allocatedQty,availableStock,orderQty,fundRequired,allocationQty,perBikeValue,orderValue,fst,black,red,yellow,green,rationalAllocation,snopAllocation,svpoAllocation,totalAllocation,dealer_dealerID
+M101,SPORT01,Sport Edition,20,5,15,2,200000.00,0,100000.00,200000.00,2,1,1,0,0,2,1,1,4
+M102,CLASSIC01,Classic Edition,15,3,12,1,120000.00,0,120000.00,120000.00,1,1,0,0,0,1,1,0,2
+M103,ADV01,Adventure Edition,10,2,8,1,150000.00,0,150000.00,150000.00,1,0,1,0,0,1,0,1,2
+M104,CITY01,City Edition,25,6,19,3,240000.00,0,80000.00,240000.00,3,1,1,1,0,3,2,1,6
+M105,ECO01,Eco Edition,30,10,20,4,200000.00,0,50000.00,200000.00,4,2,1,1,0,4,3,2,9

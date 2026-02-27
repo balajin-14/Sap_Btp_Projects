@@ -1,0 +1,146 @@
+<mvc:View
+    controllerName="locator.controller.Map"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+>
+    <Page showHeader="false" enableScrolling="false">
+        <content >
+            <HBox
+                class="appHeader"
+                alignItems="Center"
+            >
+                <Image
+                    src="https://cdn-icons-png.flaticon.com/128/535/535137.png"
+                    width="36px"
+                    height="36px"
+                    class="appLogo"
+                />
+                <VBox class="headerText">
+                    <Text
+                        text="Address Locator"
+                        class="appTitle"
+                    />
+                </VBox>
+            </HBox>
+
+            <VBox class="pageContainer">
+                <HBox
+                    class="desktopLayout"
+                    wrap="NoWrap"
+                >
+                    <VBox class="leftPanel">
+                        <VBox class="card">
+                            <Title
+                                text="Search Location"
+                                level="H4"
+                                class="cardTitle"
+                            />
+
+                            <Input
+                                id="keyword"
+                                width="100%"
+                                placeholder="Landmark / Place (e.g. DLF, Infosys)"
+                                showClearIcon="true"
+                            />
+
+                            <HBox class="inputRow">
+                                <Input
+                                    id="city"
+                                    width="100%"
+                                    placeholder="City"
+                                />
+                                <Input
+                                    id="state"
+                                    width="100%"
+                                    placeholder="State"
+                                />
+                            </HBox>
+
+                            <Input
+                                id="pincode"
+                                width="100%"
+                                placeholder="Pincode"
+                                maxLength="6"
+                                type="Number"
+                            />
+
+                            <Button
+                                text="Locate"
+                                icon="sap-icon://map"
+                                type="Emphasized"
+                                width="100%"
+                                class="locateBtn"
+                                press="onLocate"
+                            />
+                            
+                            <Button
+                                text="Reset"
+                                icon="sap-icon://reset"
+                                type="Default"
+                                width="100%"
+                                class="locateBtn"
+                                press="onReset"
+                            />
+                        </VBox>
+                        <VBox class="card resultPanel">
+                            <Title
+                                text="Search Results"
+                                level="H4"
+                                class="cardTitle"
+                            />
+
+                            <List
+                                id="resultList"
+                                visible="false"
+                                mode="None"
+                                itemPress="onResultSelect"
+                                
+                            />
+                        </VBox>
+                    </VBox>
+
+                    <VBox class="card mapPanel">
+                        <Title
+                            text="Map View"
+                            level="H4"
+                            class="cardTitle"
+                        />
+                        
+                        <HBox
+                            width="100%"
+                            class="sapUiSmallMarginBottom"
+                            justifyContent="Center"
+                            alignItems="Center"
+                        >
+                            <Text
+                                text="Latitude:"
+                                class="sapUiSmallMarginEnd"
+                            />
+                            <Text
+                                id="latText"
+                                text="-"
+                                class="sapUiSmallMarginEnd"
+                            />
+
+                            <Text
+                                text="Longitude:"
+                                class="sapUiSmallMarginEnd"
+                            />
+                            <Text
+                                id="lonText"
+                                text="-"
+                            />
+                        </HBox>
+
+                        <core:HTML
+                            id="mapHtml"
+                            sanitizeContent="false"
+                            class="mapContainer"
+                        />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

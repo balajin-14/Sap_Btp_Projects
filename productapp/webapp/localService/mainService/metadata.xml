@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+        <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="ProductService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Products" EntityType="ProductService.Products">
+                    <NavigationPropertyBinding Path="supplier" Target="Suppliers"/>
+                </EntitySet>
+                <EntitySet Name="Suppliers" EntityType="ProductService.Suppliers">
+                    <NavigationPropertyBinding Path="products" Target="Products"/>
+                </EntitySet>
+            </EntityContainer>
+            <EntityType Name="Products">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="100"/>
+                <Property Name="description" Type="Edm.String" MaxLength="255"/>
+                <Property Name="price" Type="Edm.Decimal" Precision="10" Scale="2"/>
+                <Property Name="currency" Type="Edm.String" MaxLength="3" DefaultValue="INR"/>
+                <Property Name="discount" Type="Edm.Decimal" Precision="5" Scale="2"/>
+                <Property Name="taxRate" Type="Edm.Decimal" Precision="5" Scale="2"/>
+                <Property Name="stock" Type="Edm.Int32"/>
+                <Property Name="minStock" Type="Edm.Int32"/>
+                <Property Name="status" Type="Edm.String"/>
+                <Property Name="category" Type="Edm.String" MaxLength="50"/>
+                <Property Name="brand" Type="Edm.String" MaxLength="50"/>
+                <Property Name="sku" Type="Edm.String" MaxLength="40"/>
+                <Property Name="imageUrl" Type="Edm.String" MaxLength="255"/>
+                <Property Name="releaseDate" Type="Edm.DateTimeOffset"/>
+                <NavigationProperty Name="supplier" Type="ProductService.Suppliers" Partner="products">
+                    <ReferentialConstraint Property="supplier_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="supplier_ID" Type="Edm.Guid"/>
+            </EntityType>
+            <EntityType Name="Suppliers">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="name" Type="Edm.String" MaxLength="100"/>
+                <Property Name="email" Type="Edm.String" MaxLength="100"/>
+                <Property Name="phone" Type="Edm.String" MaxLength="30"/>
+                <Property Name="address" Type="Edm.String" MaxLength="255"/>
+                <Property Name="city" Type="Edm.String" MaxLength="50"/>
+                <Property Name="country" Type="Edm.String" MaxLength="50"/>
+                <Property Name="supplierCode" Type="Edm.String" MaxLength="30"/>
+                <Property Name="rating" Type="Edm.Int32"/>
+                <Property Name="active" Type="Edm.Boolean" DefaultValue="true"/>
+                <NavigationProperty Name="products" Type="Collection(ProductService.Products)" Partner="supplier"/>
+            </EntityType>
+            <Annotations Target="ProductService.Products/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="ProductService.Products/status">
+                <Annotation Term="Validation.AllowedValues">
+                    <Collection>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Active"/>
+                            <PropertyValue Property="Value" String="Active"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="Inactive"/>
+                            <PropertyValue Property="Value" String="Inactive"/>
+                        </Record>
+                        <Record Type="Validation.AllowedValue">
+                            <Annotation Term="Core.SymbolicName" String="OutOfStock"/>
+                            <PropertyValue Property="Value" String="OutOfStock"/>
+                        </Record>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ProductService.Suppliers/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

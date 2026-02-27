@@ -1,0 +1,118 @@
+.pageContainer {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.desktopLayout {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.25rem;
+    align-items: flex-start;
+}
+
+.leftPanel {
+    width: 420px;
+    min-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.mapPanel {
+    height: 520px;
+    flex: 1;     
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.cardTitle {
+    margin-bottom: 0.75rem;
+    font-weight: 700;
+}
+
+.inputRow {
+    display: flex;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+
+.resultPanel {
+    max-height: 320px;     
+    overflow-y: auto;      
+}
+
+.mapContainer {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #f4f6f9;
+}
+
+.sapMLIB:hover {
+    background-color: #f1f6ff;
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+
+    .desktopLayout {
+        flex-wrap: wrap;
+    }
+
+    .leftPanel,
+    .mapPanel {
+        width: 100%;
+        min-width: 100%;
+    }
+
+    .mapContainer {
+        height: 280px;
+    }
+}
+
+.appHeader {
+    padding: 0.5rem 1.5rem;
+    background: linear-gradient(90deg,#ffffff 0%,#f5f7fa 100%);
+}
+
+.appLogo {
+    margin-right: 0.75rem;
+}
+
+.headerText {
+    line-height: 1.2;
+}
+
+.appTitle {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a2733;
+}
+
+
+.appSubtitle {
+    font-size: 0.85rem;
+    color: #6a7a8c;
+}
+
+@media (max-width: 600px) {
+
+    .appHeader {
+        padding: 0.75rem 1rem;
+    }
+
+    .appTitle {
+        font-size: 1.2rem;
+    }
+
+    .appLogo {
+        width: 30px;
+        height: 30px;
+    }
+}
